@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MAV Travel - Descubre experiencias diseñadas para conectar con la naturaleza, la cultura y la aventura en nuestros destinos exclusivos.">
+    <title>MAV Travel - Reservar Ahora</title>
+    <link rel="stylesheet" href="carrito.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+</head>
+<body>
+
+    <header>
+        <nav class="barra-navegacion">
+            <div class="logo">MAV Travel</div>
+            <ul class="menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="destinos.html">Destinos</a></li>
+                <li><a href="sobrenosotros.html">Sobre Nosotros</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+            <a href="carrito.html" class="btn-carrito"><i class="bi bi-cart2"></i> Carrito</a>
+        </nav>
+    </header>
+
+    <section class="portada-destinos portada-reserva-bg">
+        <div class="portada-contenido">
+            <h1>Empieza tu Viaje</h1>
+            <p>Personaliza tu experience y asegura tu lugar en la próxima gran aventura.<br>
+            Completa los datos solicitados a continuación para gestionar tu reserva.</p>
+        </div>
+    </section>
+
+    <section class="catalogo-destinos">
+        <div class="contenedor">
+            
+            <div class="cuadricula-reserva">
+                
+                <div class="tarjeta-formulario">
+                    
+                    <div class="pasos-reserva">
+                        <span class="paso activo" id="ind-paso-1">1. Datos Personales</span>
+                        <span class="paso" id="ind-paso-2">2. El Viaje</span>
+                        <span class="paso" id="ind-paso-3">3. Pago</span>
+                    </div>
+
+                    <form class="formulario-reserva" id="form-reserva" action="#" method="POST">
+                        
+                        <div class="bloque-paso" id="bloque-paso-1">
+                            <h3 class="titulo-formulario">Información Personal</h3>
+                            
+                            <div class="grupo-formulario">
+                                <div class="filtro-campo">
+                                    <label for="reserva-nombre">Nombre Completo</label>
+                                    <input type="text" id="reserva-nombre" name="nombre" placeholder="Ej. Juan Pérez" required>
+                                </div>
+                                <div class="filtro-campo">
+                                    <label for="reserva-email">Correo Electrónico</label>
+                                    <input type="email" id="reserva-email" name="email" placeholder="juan@ejemplo.com" required>
+                                </div>
+                            </div>
+
+                            <div class="filtro-campo">
+                                <label for="reserva-tel">Teléfono de Contacto</label>
+                                <input type="tel" id="reserva-tel" name="telefono" placeholder="+51 000 000 000" required>
+                            </div>
+
+                            <div class="botones-navegacion">
+                                <button type="button" class="btn-siguiente" onclick="cambiarPaso(2)">Siguiente: Configurar Viaje →</button>
+                            </div>
+                        </div>
+
+                        <div class="bloque-paso paso-oculto" id="bloque-paso-2">
+                            <h3 class="titulo-formulario">Detalles del Viaje</h3>
+
+                            <div class="grupo-formulario">
+                                <div class="filtro-campo">
+                                    <label for="filtro-destino">Destino</label>
+                                        <select id="filtro-destino" name="destino">
+                                            <option value="shucto" data-precio="65">Cañón de Shucto (S/. 65.00/día)</option>
+                                            <option value="paca" data-precio="55">Laguna de Paca (S/. 55.00/día)</option>
+                                            <option value="oxapampa" data-precio="300">Oxapampa (S/. 300.00/día)</option>
+                                            <option value="bayoz" data-precio="180">Catarata Bayoz (S/. 180.00/día)</option>
+                                            <option value="ayacucho" data-precio="300">Ayacucho (S/. 300.00/día)</option>
+                                            <option value="arequipa" data-precio="350">Arequipa (S/. 350.00/día)</option>
+                                        </select>
+                                </div>
+                                <div class="filtro-campo">
+                                    <label for="reserva-fecha">Fecha de Salida</label>
+                                    <input type="date" id="reserva-fecha" name="fecha_salida" required>
+                                </div>
+                            </div>
+
+                            <div class="grupo-formulario">
+                                <div class="filtro-campo">
+                                    <label for="reserva-adultos">Adultos</label>
+                                    <input type="number" id="reserva-adultos" name="adultos" value="1" min="1">
+                                </div>
+                                <div class="filtro-campo">
+                                    <label for="reserva-ninos">Niños</label>
+                                    <input type="number" id="reserva-ninos" name="ninos" value="0" min="0">
+                                </div>
+                                <div class="filtro-campo">
+                                    <label for="reserva-dias">Cantidad de Días</label>
+                                    <input type="number" id="reserva-dias" name="dias" value="1" min="1">
+                                </div>
+                            </div>
+
+                            <h3 class="titulo-formulario">Servicios Adicionales</h3>
+                            
+                            <div class="opciones-checkbox">
+                                <label class="opcion-check">
+                                    <input type="checkbox" name="servicios[]" id="chk-seguro" value="seguro" data-costo="45" data-tipo="persona"> 
+                                    <span>Seguro de Viaje</span>
+                                    <small>S/.45 /persona</small>
+                                </label>
+                                <label class="opcion-check">
+                                    <input type="checkbox" name="servicios[]" id="chk-traslados" value="traslados" data-costo="60" data-tipo="fijo"> 
+                                    <span>Traslados</span>
+                                    <small>S/.60 /grupo</small>
+                                </label>
+                                <label class="opcion-check">
+                                    <input type="checkbox" name="servicios[]" id="chk-guia" value="guia" data-costo="120" data-tipo="dia"> 
+                                    <span>Guía Premium</span>
+                                    <small>S/.120 /día</small>
+                                </label>
+                            </div>
+
+                            <div class="botones-navegacion">
+                                <button type="button" class="btn-anterior" onclick="cambiarPaso(1)">← Atrás</button>
+                                <button type="button" class="btn-siguiente" onclick="cambiarPaso(3)">Siguiente: Proceder al Pago →</button>
+                            </div>
+                        </div>
+
+                        <div class="bloque-paso paso-oculto" id="bloque-paso-3">
+                            <h3 class="titulo-formulario">Método de Pago Seguro</h3>
+                            
+                            <div class="filtro-campo">
+                                <label for="reserva-tarjeta">Número de Tarjeta (Simulación)</label>
+                                <input type="text" id="reserva-tarjeta" placeholder="4557 0000 0000 0000" maxlength="19">
+                            </div>
+
+                            <div class="grupo-formulario">
+                                <div class="filtro-campo">
+                                    <label for="reserva-vencimiento">Vencimiento</label>
+                                    <input type="text" id="reserva-vencimiento" placeholder="MM/AA" maxlength="5">
+                                </div>
+                                <div class="filtro-campo">
+                                    <label for="reserva-cvv">CVV</label>
+                                    <input type="password" id="reserva-cvv" placeholder="123" maxlength="3">
+                                </div>
+                            </div>
+
+                            <p class="nota-terminos">
+                                Al hacer clic en "Confirmar Reserva", aceptas nuestros términos y condiciones y política de privacidad.
+                            </p>
+
+                            <div class="botones-navegacion">
+                                <button type="button" class="btn-anterior" onclick="cambiarPaso(2)">← Atrás</button>
+                                <button class="btn-confirmar" type="submit">Confirmar Reserva</button>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+
+                <div class="tarjeta-resumen">
+                    <div class="tarjeta-info">
+                        <h3 class="titulo-resumen">Resumen del Viaje</h3>
+                        
+                        <div class="tarjeta-detalles">
+                            <p><strong>Paquete Seleccionado</strong> <span id="resumen-destino">Cargando...</span></p>
+                            <p><strong>Pasajeros</strong> <span id="resumen-pasajeros">1 Adulto</span></p>
+                            <p><strong>Duración</strong> <span id="resumen-duracion">1 Día</span></p>
+                        </div>
+
+                        <div class="tarjeta-pie">
+                            <p><strong>Subtotal Base</strong> <span id="resumen-subtotal">S/.0.00</span></p>
+                            <p><strong>Adicionales</strong> <span id="resumen-adicionales">S/.0.00</span></p>
+                            <p class="tarjeta-precio"><strong>Total</strong> <span id="resumen-total">S/.0.00</span></p>
+                        </div>
+
+                        <div class="alertas-seguridad">
+                            <span>🔒 Pago Seguro con Encriptación SSL</span>
+                            <span>✅ Confirmación Instantánea</span>
+                        </div>
+                    </div>
+
+                    <div class="soporte-ayuda">
+                        <p>¿Necesitas ayuda?</p>
+                        <a href="tel:+51919633243">Llámanos al +51 919 633 243</a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="pie-pagina">
+        <div class="pie-contenedor">
+            <div class="pie-columna">
+                <h2>MAV Travel</h2>
+                <p>Expertos en crear experiencias inolvidables en los destinos más exóticos del Perú.</p>
+            </div>
+
+            <div class="pie-columna">
+                <h3>NAVEGACIÓN</h3>
+                <ul class="pie-lista">
+                    <li><a href="destinos.html">Destinos</a></li>
+                    <li><a href="sobrenosotros.html">Sobre Nosotros</a></li>
+                    <li><a href="#">Blog de Viajes</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+
+            <div class="pie-columna">
+                <h3>DESTINOS POPULARES</h3>
+                <ul class="pie-lista">
+                    <li><a href="#">Cañón de Shucto</a></li>
+                    <li><a href="#">Laguna de Paca</a></li>
+                    <li><a href="#">Oxapampa</a></li>
+                    <li><a href="#">Catarata Bayoz</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="pie-abajo">
+            &copy; 2026 MAV Travel. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

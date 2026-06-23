@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MAV Travel - Experiencias diseñadas para viajeros que buscan lo extraordinario en cada destino.">
+    <title>MAV Travel | Inicio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <header>
+        <nav class="barra-navegacion">
+            <div class="logo">MAV Travel</div>
+            <ul class="menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="destinos.html">Destinos</a></li>
+                <li><a href="sobrenosotros.html">Sobre Nosotros</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+            <a href="carrito.html" class="btn-carrito"><i class="bi bi-cart2"></i> Carrito</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="banner-principal">
+            <div class="contenido-banner">
+                <h1>Descubre el Mundo con Expertos</h1>
+                <p>Experiencias diseñadas para viajeros que buscan lo extraordinario en cada destino.</p>
+                
+                <form class="barra-buscador" role="search">
+                    <div class="buscador-campo">
+                        <label for="origen">Origen</label>
+                        <input type="text" id="origen" placeholder="¿De dónde sale?" autocomplete="off">
+                    </div>
+                    <div class="buscador-campo">
+                        <label for="destino">Destino</label>
+                        <input type="text" id="destino" placeholder="¿A dónde vas?" autocomplete="off">
+                    </div>
+                    <div class="buscador-campo">
+                        <label for="fecha">Fecha</label>
+                        <input type="date" id="fecha">
+                    </div>
+                    <button class="btn btn-primary px-4" type="submit">Buscar</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="seccion-destacados py-5">
+            <div class="container">
+                <div class="titulo-seccion-encabezado d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h2>Destinos Destacados</h2>
+                        <p class="text-muted m-0">Selecciones exclusivas para tu próxima aventura.</p>
+                    </div>
+                    <a href="destinos.html" class="enlace-ver-todos">Ver todos →</a>
+                </div>
+
+                <div class="row g-4">
+                    
+                    <div class="col-12 col-md-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="position-relative">
+                                <img src="assets/CañondeShucto.jpg" class="card-img-top" alt="Cañón de Shucto">
+                                <span class="badge bg-danger position-absolute top-0 start-0 m-2">MÁS POPULAR</span>
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">Cañón de Shucto</h5>
+                                <p class="card-text text-muted">📍 Junín</p>
+                                <p class="card-text flex-grow-1">Disfruta de una impresionante formación rocosa y vive una aventura inolvidable en la naturaleza.</p>
+                                <button class="btn btn-primary w-100 mt-auto" type="button" onclick="añadirAlCarrito('shucto')">Añadir al carrito</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <div class="card h-100 shadow-sm">
+                            <img src="assets/LagunadePaca.jpg" class="card-img-top" alt="Laguna de Paca">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">Laguna de Paca</h5>
+                                <p class="card-text text-muted">📍 Junín</p>
+                                <p class="card-text flex-grow-1">Un lugar lleno de misterio y belleza serena, ideal para paseos en bote y relajación total.</p>
+                                <button class="btn btn-primary w-100 mt-auto" type="button" onclick="añadirAlCarrito('paca')">Añadir al carrito</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <div class="card h-100 shadow-sm">
+                            <img src="assets/Cataratabayoz.jpg" class="card-img-top" alt="Catarata Bayoz">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">Catarata Bayoz</h5>
+                                <p class="card-text text-muted">📍 Junín</p>
+                                <p class="card-text flex-grow-1">Conéctate con la selva central visitando esta hermosa caída de agua rodeada de abundante vegetación.</p>
+                                <button class="btn btn-primary w-100 mt-auto" type="button" onclick="añadirAlCarrito('bayoz')">Añadir al carrito</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion-ofertas">
+            <div class="contenedor">
+                <span class="subtitulo-ofertas">OPORTUNIDADES ÚNICAS</span>
+                <h2 class="titulo-ofertas-seccion">Ofertas de Temporada</h2>
+
+                <div class="ofertas-contenedor-grid">
+                    <div class="lista-ofertas-bloque">
+                        <article class="tarjeta-oferta-horizontal">
+                            <img src="assets/Oxapampa.png" alt="Vista de Oxapampa">
+                            <div class="info-oferta-horizontal">
+                                <span class="etiqueta-oferta">TODO INCLUIDO</span>
+                                <h3>Oxapampa</h3>
+                                <p>3 días y 2 noches de descanso en hotel ecológico.</p>
+                                <div class="pie-oferta-horizontal">
+                                    <span class="precio-oferta">S/ 300</span>
+                                    <button class="btn btn-primary" type="button" onclick="añadirAlCarrito('oxapampa')">Añadir al carrito</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="tarjeta-oferta-horizontal">
+                            <img src="assets/Ayacucho.jpg" alt="Plaza Mayor de Ayacucho">
+                            <div class="info-oferta-horizontal">
+                                <span class="etiqueta-oferta">ESCAPADA A LA CIUDAD</span>
+                                <h3>Ayacucho</h3>
+                                <p>4 días y 3 noches explorando la historia de Ayacucho.</p>
+                                <div class="pie-oferta-horizontal">
+                                    <span class="precio-oferta">S/ 300</span>
+                                    <button class="btn btn-primary" type="button" onclick="añadirAlCarrito('ayacucho')">Añadir al carrito</button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <aside class="panel-promocional">
+                        <h3>Arequipa en Familia</h3>
+                        <p>Reserva antes del 30 de junio y obtén un precio base imperdible con hospedaje en hoteles seleccionados.</p>
+                        <ul>
+                            <li><span class="check-icono">✓</span> Hospedaje en hotel cómodo y seguro.</li>
+                            <li><span class="check-icono">✓</span> Tours guiados a los principales atractivos.</li>
+                            <li><span class="check-icono">✓</span> Alimentación incluida durante el viaje.</li>
+                        </ul>
+                        <button type="button" class="btn btn-primary w-100" onclick="añadirAlCarrito('arequipa')">Más Información</button>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion-testimonios">
+            <div class="contenedor">
+                <h2>Historias de Viajeros</h2>
+                <div class="cuadricula-testimonios">
+                    <article class="tarjeta-testimonio">
+                        <p>"La organización fue excelente. Disfrutamos cada momento del viaje."</p>
+                        <footer>— <cite>Elena Rodríguez</cite></footer>
+                    </article>
+                    <article class="tarjeta-testimonio">
+                        <p>"Una experiencia inolvidable. Todo estuvo muy bien coordinado."</p>
+                        <footer>— <cite>Carlos Méndez</cite></footer>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie-pagina">
+        <div class="pie-contenedor">
+            <div class="pie-columna">
+                <h2>MAV Travel</h2>
+                <p>Expertos en crear experiencias inolvidables en los destinos más exóticos del Perú.</p>
+            </div>
+            <div class="pie-columna">
+                <h3>NAVEGACIÓN</h3>
+                <ul class="pie-lista">
+                    <li><a href="destinos.html">Destinos</a></li>
+                    <li><a href="sobrenosotros.html">Sobre Nosotros</a></li>
+                    <li><a href="#">Blog de Viajes</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="pie-columna">
+                <h3>DESTINOS POPULARES</h3>
+                <ul class="pie-lista">
+                    <li><a href="#">Cañón de Shucto</a></li>
+                    <li><a href="#">Laguna de Paca</a></li>
+                    <li><a href="#">Oxapampa</a></li>
+                    <li><a href="#">Catarata Bayoz</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="pie-abajo">
+            &copy; 2026 MAV Travel. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

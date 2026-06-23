@@ -1,0 +1,630 @@
+/* ==========================================================================
+   ESTILOS GENERALES Y CONFIGURACIÓN BASE
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f4f4f0;
+    color: #333;
+}
+
+.contenedor {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ==========================================================================
+   1. BARRA DE NAVEGACIÓN (HEADER)
+   ========================================================================== */
+header {
+    background-color: rgb(8, 37, 77);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.barra-navegacion {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.barra-navegacion .logo {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    transition: transform 0.3s ease;
+}
+
+.barra-navegacion .logo:hover {
+    transform: scale(1.03);
+}
+
+.barra-navegacion .menu {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.barra-navegacion .menu a {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    font-size: 16px;
+    padding: 8px 14px;
+    border-radius: 6px;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.barra-navegacion .menu a:hover,
+.barra-navegacion .menu a.activo {
+    background-color: #c56b13;
+    color: white;
+    box-shadow: 0 4px 10px rgba(197, 107, 19, 0.3);
+}
+
+.btn-carrito {
+    background-color: #ff6b35; 
+    color: #ffffff !important; 
+    padding: 10px 24px;
+    border-radius: 50px; 
+    font-weight: 600;
+    text-decoration: none; 
+    display: inline-flex;
+    align-items: center;
+    gap: 8px; 
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.btn-carrito:hover {
+    background-color: #e05626;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+}
+
+.btn-carrito:active {
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   2. PORTADA BANNER PRINCIPAL CON BUSCADOR
+   ========================================================================== */
+.banner-principal {
+    background-image: linear-gradient(rgba(8, 37, 77, 0.45), rgba(8, 37, 77, 0.55)), url("assets/Huancayo.png");
+    background-size: cover;
+    background-position: center;
+    padding: 120px 20px 100px;
+    text-align: center;
+    color: white;
+}
+
+.contenido-banner h1 {
+    font-size: 48px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 18px;
+    letter-spacing: -0.5px;
+    text-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+.contenido-banner p {
+    font-size: 16px;
+    color: #f4f4f0;
+    line-height: 1.8;
+    max-width: 620px;
+    margin: 0 auto 35px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.barra-buscador {
+    background: #fff;
+    border: 1px solid #e2e6ed;
+    border-radius: 16px;
+    padding: 24px 28px;
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    max-width: 950px;
+    margin: 0 auto;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.18);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.barra-buscador:focus-within {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 45px rgba(0,0,0,0.22);
+}
+
+.buscador-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+    text-align: left;
+}
+
+.buscador-campo label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #08254d;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.buscador-campo input {
+    padding: 11px 14px;
+    border: 1.5px solid #dde2eb;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #333;
+    background: #fff;
+    outline: none;
+    transition: all 0.25s ease;
+    width: 100%;
+    height: 44px;
+}
+
+.buscador-campo input:focus {
+    border-color: #08254d;
+    box-shadow: 0 0 0 3px rgba(8, 37, 77, 0.1);
+}
+
+/* --- BOTÓN DE BÚSQUEDA --- */
+.btn-buscar {
+    background: #08254d;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    height: 44px;
+    box-shadow: 0 4px 10px rgba(8, 37, 77, 0.2);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.btn-buscar:hover {
+    background: #113669;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(8, 37, 77, 0.35);
+}
+
+.btn-buscar:active {
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   3. SECCIÓN DESTINOS DESTACADOS (INTEGRACIÓN CON BOOTSTRAP CARDS)
+   ========================================================================== */
+.seccion-destacados {
+    padding: 70px 0;
+    background: #f4f4f0;
+}
+
+.titulo-seccion-encabezado h2 {
+    font-size: 32px;
+    color: #08254d;
+    font-weight: 800;
+}
+
+.enlace-ver-todos {
+    color: #c56b13;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.enlace-ver-todos:hover {
+    color: #08254d;
+    transform: translateX(4px);
+}
+
+/* Estilos dinámicos sobreescribiendo las Cards de Bootstrap */
+.seccion-destacados .card {
+    border: none !important;
+    border-radius: 14px !important;
+    overflow: hidden;
+    transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.35s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+}
+
+.seccion-destacados .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12) !important;
+}
+
+.seccion-destacados .card-img-top {
+    height: 220px;
+    object-fit: cover;
+    transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.seccion-destacados .card:hover .card-img-top {
+    transform: scale(1.06);
+}
+
+/* Ajustes visuales respetando el color nativo Primary de Bootstrap sin alterarlo */
+.seccion-destacados .card .btn-primary {
+    padding: 12px 18px;
+    border-radius: 8px !important;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+}
+
+.seccion-destacados .card .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.35); /* Brillo dinámico sobre el azul primary */
+}
+
+/* ==========================================================================
+   4. SECCIÓN OFERTAS DE TEMPORADA
+   ========================================================================== */
+.seccion-ofertas {
+    background: #ebebe6;
+    padding: 70px 0;
+}
+
+.subtitulo-ofertas {
+    font-size: 11px;
+    font-weight: 800;
+    color: #c56b13;
+    letter-spacing: 1.5px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.titulo-ofertas-seccion {
+    font-size: 32px;
+    color: #08254d;
+    font-weight: 800;
+    margin-bottom: 35px;
+}
+
+.ofertas-contenedor-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+}
+
+.lista-ofertas-bloque {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.tarjeta-oferta-horizontal {
+    background: #fff;
+    border-radius: 12px;
+    display: flex;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.tarjeta-oferta-horizontal:hover {
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.tarjeta-oferta-horizontal img {
+    width: 200px;
+    height: 100%;
+    min-height: 150px;
+    object-fit: cover;
+}
+
+.info-oferta-horizontal {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+}
+
+.etiqueta-oferta {
+    font-size: 9px;
+    background: #08254d;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 4px;
+    align-self: flex-start;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.info-oferta-horizontal h3 {
+    font-size: 20px;
+    color: #0d1b2e;
+    margin-bottom: 5px;
+}
+
+.info-oferta-horizontal p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.pie-oferta-horizontal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #f0f0f0;
+    padding-top: 12px;
+}
+
+.precio-oferta {
+    font-size: 22px;
+    font-weight: 800;
+    color: #c56b13;
+}
+
+/* Estilos aplicados si usas botones de Bootstrap en ofertas */
+.seccion-ofertas .btn-primary {
+    padding: 10px 22px;
+    border-radius: 8px !important;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+}
+
+.seccion-ofertas .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+}
+
+/* --- PANEL LATERAL PROMOCIONAL --- */
+.panel-promocional {
+    background: #08254d;
+    color: white;
+    padding: 35px 30px;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 6px 25px rgba(8, 37, 77, 0.2);
+}
+
+.panel-promocional h3 {
+    font-size: 24px;
+    margin-bottom: 12px;
+    color: #fff;
+    font-weight: 700;
+}
+
+.panel-promocional p {
+    font-size: 14px;
+    color: #dde2eb;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.panel-promocional ul {
+    list-style: none;
+    margin-bottom: 25px;
+}
+
+.panel-promocional ul li {
+    font-size: 13px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #f4f4f0;
+}
+
+.check-icono {
+    color: #ff6b35;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* ==========================================================================
+   5. SECCIÓN TESTIMONIOS
+   ========================================================================== */
+.seccion-testimonios {
+    padding: 70px 0;
+    background: #f4f4f0;
+    text-align: center;
+}
+
+.seccion-testimonios h2 {
+    font-size: 32px;
+    color: #08254d;
+    font-weight: 800;
+    margin-bottom: 35px;
+}
+
+.cuadricula-testimonios {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+article.tarjeta-testimonio {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    border-left: 5px solid #c56b13;
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+article.tarjeta-testimonio:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+article.tarjeta-testimonio p {
+    font-size: 15px;
+    font-style: italic;
+    color: #444;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+article.tarjeta-testimonio footer {
+    font-size: 13px;
+    font-weight: 700;
+    color: #08254d;
+}
+
+/* ==========================================================================
+   6. PIE DE PÁGINA (FOOTER)
+   ========================================================================== */
+.pie-pagina {
+    background-color: #08254d;
+    color: white;
+    margin-top: 40px;
+}
+
+.pie-contenedor {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.pie-columna {
+    display: flex;
+    flex-direction: column;
+}
+
+.pie-columna h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.pie-columna h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+}
+
+.pie-columna p {
+    font-size: 14px;
+    color: #bcc6d4;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.pie-lista {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.pie-lista li {
+    margin-bottom: 12px;
+}
+
+.pie-lista a {
+    color: #bcc6d4;
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.25s ease;
+    display: inline-block;
+}
+
+.pie-lista a:hover {
+    color: #fff;
+    transform: translateX(5px);
+}
+
+.pie-abajo {
+    background-color: #051833;
+    color: #bcc6d4;
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+/* ==========================================================================
+   7. RESPONSIVE / ADAPTABLE
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .ofertas-contenedor-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .barra-navegacion {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .barra-navegacion .menu {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .contenido-banner h1 {
+        font-size: 32px;
+    }
+
+    .barra-buscador {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .buscador-campo {
+        width: 100%;
+    }
+
+    .btn-buscar {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .cuadricula-testimonios {
+        grid-template-columns: 1fr;
+    }
+
+    .tarjeta-oferta-horizontal {
+        flex-direction: column;
+    }
+
+    .tarjeta-oferta-horizontal img {
+        width: 100%;
+        height: 180px;
+    }
+
+    .pie-contenedor {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .pie-contenedor {
+        grid-template-columns: 1fr;
+    }
+}

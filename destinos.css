@@ -1,0 +1,482 @@
+/* ==========================================================================
+   ESTILOS GENERALES Y CONFIGURACIÓN BASE
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #f4f4f0;
+    color: #333;
+}
+
+.contenedor {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ==========================================================================
+   1. BARRA DE NAVEGACIÓN (HEADER) -> SIN TOCAR, INTACTO
+   ========================================================================== */
+header {
+    background-color: rgb(8, 37, 77);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(8, 37, 77, 0.15); 
+    transition: all 0.3s ease;
+}
+
+.barra-navegacion {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.barra-navegacion .logo {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.barra-navegacion .menu {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.barra-navegacion .menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    padding: 8px 14px;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.barra-navegacion .menu a:hover,
+.barra-navegacion .menu a.activo {
+    background-color: #c56b13;
+    border-radius: 6px;
+    color: white;
+    box-shadow: 0 4px 10px rgba(197, 107, 19, 0.3); 
+    transform: translateY(-1px);
+}
+
+.btn-carrito {
+    background-color: #ff6b35;   
+    color: #ffffff !important;   
+    padding: 10px 24px;
+    border-radius: 50px;         
+    font-weight: 600;
+    text-decoration: none;       
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;                    
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(255, 107, 53, 0.3); 
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.btn-carrito:hover {
+    background-color: #e05626;   
+    box-shadow: 0 6px 20px rgba(255, 107, 53, 0.5); 
+    transform: translateY(-2px);
+    text-decoration: none;
+}
+
+.btn-carrito:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 10px rgba(255, 107, 53, 0.3);
+}
+
+/* ==========================================================================
+   2. PORTADA DESTINOS (HERO)
+   ========================================================================== */
+.portada-destinos {
+    background: #f4f4f0;
+    padding: 90px 20px 70px;
+    text-align: center;
+}
+
+.portada-contenido h1 {
+    font-size: 48px;
+    font-weight: 800;
+    color: #08254d;
+    margin-bottom: 18px;
+    letter-spacing: -0.5px;
+}
+
+.portada-contenido p {
+    font-size: 15px;
+    color: #666;
+    line-height: 1.8;
+    max-width: 620px;
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   3. SECCIÓN DE FILTROS (Limpiado a azul Bootstrap)
+   ========================================================================== */
+.seccion-filtros {
+    background: #f4f4f0;
+    padding: 0 0 50px;
+}
+
+.barra-filtros {
+    background: #fff;
+    border: 1px solid #e2e6ed;
+    border-radius: 16px;
+    padding: 24px 28px;
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    box-shadow: 0 10px 30px rgba(8, 37, 77, 0.04);
+    transition: box-shadow 0.3s ease;
+}
+
+.barra-filtros:hover {
+    box-shadow: 0 15px 40px rgba(8, 37, 77, 0.08);
+}
+
+.filtro-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+    min-width: 150px;
+}
+
+.filtro-campo label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #08254d;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+}
+
+.filtro-campo select {
+    padding: 11px 38px 11px 14px;
+    border: 1.5px solid #dde2eb;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #333;
+    background-color: #fff;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("assets/flecha.png");
+    background-repeat: no-repeat;
+    background-size: 12px auto;
+    background-position: right 13px center;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.filtro-campo select:focus {
+    border-color: #0d6efd; 
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+}
+
+.btn-filtrar {
+    background: #0d6efd; /* Azul Primary de Bootstrap */
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    height: 44px;
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.15);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.btn-filtrar:hover {
+    background: #0b5ed7; /* Hover oficial */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(13, 110, 253, 0.25);
+}
+
+/* ==========================================================================
+   4. CATÁLOGO / CUADRÍCULA DE TARJETAS
+   ========================================================================== */
+.catalogo-destinos {
+    padding: 0 0 100px;
+    background: #f4f4f0;
+}
+
+.cuadricula-destinos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 55px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 16px !important;
+    border: none !important;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 38px rgba(13, 110, 253, 0.08); 
+}
+
+.tarjeta-imagen {
+    position: relative;
+    width: 100%;
+    height: 195px;
+    overflow: hidden;
+}
+
+.card-img-top {
+    width: 100%;
+    height: 100% !important;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.card:hover .card-img-top {
+    transform: scale(1.08) rotate(0.5deg);
+}
+
+.tarjeta-etiqueta {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    z-index: 2;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+/* Etiquetas armonizadas con la paleta limpia de Bootstrap */
+.tarjeta-etiqueta.popular { background: #ffc107; color: #000; } 
+.tarjeta-etiqueta.relax { background: #198754; color: #fff; } 
+.tarjeta-etiqueta.nuevo { background: #0d6efd; color: #fff; }
+
+.card-body {
+    padding: 20px !important;
+}
+
+.card-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0d1b2e;
+    margin-bottom: 5px;
+}
+
+.tarjeta-lugar {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.tarjeta-detalles {
+    display: flex;
+    gap: 14px;
+    padding: 11px 0;
+    border-top: 1px solid #f0f0f0;
+    border-bottom: 1px solid #f0f0f0;
+    margin-bottom: 16px;
+}
+
+.tarjeta-detalles span {
+    font-size: 12px;
+    color: #555;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.tarjeta-pie {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.contenedor-precio small {
+    font-size: 11px;
+    color: #aaa;
+    display: block;
+}
+
+/* ¡Regresado a su color anaranjado original! */
+.tarjeta-precio {
+    font-size: 26px;
+    font-weight: 800;
+    color: #c56b13; 
+    line-height: 1;
+    margin: 0;
+}
+
+/* Estilos estructurales: El color nativo proviene directamente de la clase .btn-primary de Bootstrap */
+.card-body .btn {
+    border-radius: 8px !important;
+    padding: 10px 18px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+}
+
+/* ==========================================================================
+   5. PAGINACIÓN (Limpiada a azul Bootstrap)
+   ========================================================================== */
+.paginacion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-pag {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    border: 1.5px solid #dde2eb;
+    background: #fff;
+    color: #333;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-pag:hover {
+    border-color: #0d6efd;
+    color: #0d6efd;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.btn-pag.activo {
+    background: #0d6efd;
+    color: #fff;
+    border-color: #0d6efd;
+    box-shadow: 0 4px 10px rgba(13, 110, 253, 0.25);
+}
+
+.pag-siguiente {
+    background: #fff;
+    color: #555;
+    width: auto;
+    padding: 0 15px;
+}
+
+/* ==========================================================================
+   6. PIE DE PÁGINA
+   ========================================================================== */
+.pie-pagina {
+    background-color: rgb(8, 37, 77);
+    color: white;
+    margin-top: 40px;
+}
+
+.pie-contenedor {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.pie-columna h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+}
+
+.pie-lista li {
+    margin-bottom: 12px;
+}
+
+.pie-lista a {
+    color: #bcc6d4;
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    display: inline-block;
+}
+
+.pie-lista a:hover {
+    color: #fff;
+    transform: translateX(5px);
+}
+
+.pie-abajo {
+    background-color: #051833;
+    color: #bcc6d4;
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+/* ==========================================================================
+   7. RESPONSIVE / ADAPTABLE
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .cuadricula-destinos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .pie-contenedor {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .barra-navegacion {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    .barra-navegacion .menu {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .portada-contenido h1 {
+        font-size: 30px;
+    }
+    .barra-filtros {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .filtro-campo {
+        width: 100%;
+    }
+    .btn-filtrar {
+        width: 100%;
+        justify-content: center;
+    }
+    .cuadricula-destinos {
+        grid-template-columns: 1fr;
+    }
+}
